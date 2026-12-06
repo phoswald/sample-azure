@@ -1,4 +1,4 @@
-DOCKER_TAG=0.0.1
+DOCKER_TAG=latest
 
 all: build test
 

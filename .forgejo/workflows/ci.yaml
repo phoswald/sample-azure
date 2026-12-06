@@ -10,7 +10,7 @@ jobs:
       - run: |
           GIT_BRANCH="${{ forgejo.ref_name }}"
           if [ "${GIT_BRANCH}" = "master" ]; then
-            DOCKER_TAG="latest"
+            DOCKER_TAG="$(date -u +%Y%m%d-%H%M)"
           else
             DOCKER_TAG="$(echo "${GIT_BRANCH}" | sed 's/[^a-zA-Z0-9._-]/-/g')"
           fi
