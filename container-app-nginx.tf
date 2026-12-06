@@ -15,6 +15,13 @@ resource "azurerm_container_app_environment" "env" {
   location            = var.region
   resource_group_name = azurerm_resource_group.rg.name
 
+  # Azure adds this serverless profile to every new environment. Declare it so
+  # Terraform does not try to remove it on every plan.
+  workload_profile {
+    name                  = "Consumption"
+    workload_profile_type = "Consumption"
+  }
+
   tags = {
     Environment = "Terraform Playground"
   }
@@ -25,6 +32,7 @@ resource "azurerm_container_app" "container_app_nginx" {
   container_app_environment_id = azurerm_container_app_environment.env.id
   resource_group_name          = azurerm_resource_group.rg.name
   revision_mode                = "Single"
+  workload_profile_name        = "Consumption"
 
   template {
     # Scale to zero when idle to keep the cost down.
