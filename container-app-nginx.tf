@@ -3,6 +3,13 @@
 # The image is built and pushed by CI (see container-app-nginx/ and .forgejo/).
 # It is public, so the app pulls it without registry credentials.
 
+# Tag pushed by CI (YYYYMMDD-hhmm, UTC). Override to deploy a newer build:
+#   terraform apply -var container_app_nginx_image_tag=YYYYMMDD-hhmm
+variable "container_app_nginx_image_tag" {
+  type    = string
+  default = "20261206-2328"
+}
+
 resource "azurerm_container_app_environment" "env" {
   name                = "my-cae-1"
   location            = var.region
@@ -26,7 +33,7 @@ resource "azurerm_container_app" "container_app_nginx" {
 
     container {
       name   = "container-app-nginx"
-      image  = "code.phoswald.ch/philip/sample-azure-container-app-nginx:0.0.1"
+      image  = "code.phoswald.ch/philip/sample-azure-container-app-nginx:${var.container_app_nginx_image_tag}"
       cpu    = 0.25
       memory = "0.5Gi"
     }
