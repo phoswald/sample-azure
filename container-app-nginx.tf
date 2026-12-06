@@ -7,7 +7,7 @@
 #   terraform apply -var container_app_nginx_image_tag=YYYYMMDD-hhmm
 variable "container_app_nginx_image_tag" {
   type    = string
-  default = "20261206-2328"
+  default = "20261206-2341"
 }
 
 resource "azurerm_container_app_environment" "env" {
