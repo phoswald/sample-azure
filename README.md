@@ -28,10 +28,10 @@ $ export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
 Live at: https://black-glacier-0f1eec10f.8.azurestaticapps.net
 
 
-Terraform (`static-site.tf`) creates the host only.
-Upload the web content (`site/`) with the SWA CLI:
+Terraform (`static-web-app.tf`) creates the host only.
+Upload the web content (`static-web-app/`) with the SWA CLI:
 
 ~~~
 $ terraform apply
-$ ./static-site-deploy.sh
+$ ./static-web-app-deploy.sh
 ~~~

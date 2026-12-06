@@ -1,6 +1,6 @@
 
 # Static website hosted on Azure Static Web Apps (Free tier).
-# Terraform creates the host; the content in ./site is uploaded separately
+# Terraform creates the host; the content in ./static-web-app is uploaded separately
 # with the SWA CLI (see README).
 
 resource "azurerm_static_web_app" "site" {
@@ -20,11 +20,11 @@ resource "azurerm_static_web_app" "site" {
   }
 }
 
-output "site_url" {
+output "static_web_app_url" {
   value = "https://${azurerm_static_web_app.site.default_host_name}"
 }
 
-output "site_deployment_token" {
+output "static_web_app_deployment_token" {
   value     = azurerm_static_web_app.site.api_key
   sensitive = true
 }
