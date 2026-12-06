@@ -4,7 +4,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = "~> 3.0.2"
+      version = "~> 4.0"
     }
   }
 
@@ -13,6 +13,8 @@ terraform {
   backend "azurerm" {}
 }
 
+# azurerm 4.x requires a subscription ID; supply it via the environment:
+#   export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
 provider "azurerm" {
   features {}
 }
