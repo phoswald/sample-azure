@@ -9,6 +9,8 @@ terraform {
   }
 
   required_version = ">= 1.1.0"
+
+  backend "azurerm" {}
 }
 
 provider "azurerm" {
@@ -16,11 +18,11 @@ provider "azurerm" {
 }
 
 variable "resource_group_name" {
-  default = "myTFResourceGroup1"
+  default = "my-rg-1"
 }
 
 variable "region" {
-  default = "westus2"
+  default = "switzerlandnorth"
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -28,20 +30,18 @@ resource "azurerm_resource_group" "rg" {
   location = var.region
 
   tags = {
-    Environment = "Terraform Getting Started"
-    Team        = "DevOps"
+    Environment = "Terraform Playground"
   }
 }
 
 resource "azurerm_virtual_network" "vnet" {
-  name                = "myTFVnet"
+  name                = "my-vnet-1"
   address_space       = ["10.0.0.0/16"]
   location            = var.region
   resource_group_name = azurerm_resource_group.rg.name
 
   tags = {
-    Environment = "Terraform Getting Started"
-    Team        = "DevOps"
+    Environment = "Terraform Playground"
   }
 }
 
